@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim & Randevu | BLACK INK TATTOO</title>
+  <meta name="description" content="Black Ink Tattoo Stüdyosu iletişim bilgileri, adres, WhatsApp danışma hattı ve randevu formu.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-pen-nib"></i>
+        <span>BLACK INK <span class="logo-accent">TATTOO</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="gallery.html" class="nav-link">Dövme Galerisi</a></li>
+          <li><a href="shop.html" class="nav-link">Mağaza</a></li>
+          <li><a href="about.html" class="nav-link">Hakkımızda</a></li>
+          <li><a href="contact.html" class="nav-link active">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Alışveriş Sepeti">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge">0</span>
+        </a>
+
+        <button class="mobile-toggle" aria-label="Menüyü Aç/Kapat">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTACT SECTION -->
+  <section class="section-padding" style="padding-top: 10rem;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Randevu & Bize Ulaşın</span>
+        <h1 class="section-title">İLETİŞİM</h1>
+      </div>
+
+      <div class="contact-layout">
+        <!-- LEFT INFO -->
+        <div>
+          <h2 style="font-size: 1.5rem; margin-bottom: 0.8rem;">BİZİMLE İLETİŞİME GEÇİN</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.7;">
+            Hayalinizdeki dövme projesini danışmak, fiyat teklifi almak veya özel randevu oluşturmak için form üzerinden bize mesaj gönderebilir veya doğrudan WhatsApp üzerinden iletişime geçebilirsiniz.
+          </p>
+
+          <div class="contact-info-list">
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <strong style="display: block; font-size: 0.95rem; margin-bottom: 0.2rem;">Stüdyo Adresi</strong>
+                <span style="color: var(--text-muted); font-size: 0.88rem;">Abdi İpekçi Caddesi No:42, Nişantaşı / İstanbul</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <strong style="display: block; font-size: 0.95rem; margin-bottom: 0.2rem;">Telefon</strong>
+                <span style="color: var(--text-muted); font-size: 0.88rem;">+90 (212) 555 01 99</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <strong style="display: block; font-size: 0.95rem; margin-bottom: 0.2rem;">E-Posta</strong>
+                <span style="color: var(--text-muted); font-size: 0.88rem;">contact@blackinktattoo.com</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-brands fa-instagram"></i></div>
+              <div>
+                <strong style="display: block; font-size: 0.95rem; margin-bottom: 0.2rem;">Instagram</strong>
+                <span style="color: var(--text-muted); font-size: 0.88rem;">@blackinktattoostudio</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem;">
+            <a href="https://wa.me/905321234567" target="_blank" class="btn btn-whatsapp btn-block" style="padding: 1rem;">
+              <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i> WhatsApp Danışma & Randevu Line
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div style="background-color: var(--bg-card); padding: 2.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+          <h3 style="font-size: 1.3rem; margin-bottom: 1.5rem;">RANDEVU / MESAJ FORMU</h3>
+
+          <div id="contact-success-msg" style="display: none; padding: 1rem; background-color: rgba(197, 160, 89, 0.15); border: 1px solid var(--accent-gold); color: var(--accent-gold); border-radius: var(--radius-sm); margin-bottom: 1.5rem; font-size: 0.9rem;">
+            <i class="fa-solid fa-circle-check"></i> Mesajınız başarıyla gönderildi. En kısa sürede sizinle iletişime geçeceğiz.
+          </div>
+
+          <form id="contact-form" onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+              <label class="form-label">Ad Soyad *</label>
+              <input type="text" class="form-control" placeholder="Örn: Ahmet Yılmaz" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">E-Posta Adresi *</label>
+              <input type="email" class="form-control" placeholder="ahmet@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Telefon Numarası</label>
+              <input type="tel" class="form-control" placeholder="+90 5XX XXX XX XX">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">İlgilendiğiniz Dövme Stili</label>
+              <select class="form-control" style="cursor: pointer;">
+                <option value="blackwork" style="background: #111;">Blackwork</option>
+                <option value="realism" style="background: #111;">Realism (Portre / Fotogerçekçi)</option>
+                <option value="fine-line" style="background: #111;">Fine Line / Mikroskobik Çizim</option>
+                <option value="minimal" style="background: #111;">Minimalist & Geometrik</option>
+                <option value="traditional" style="background: #111;">Traditional / Old School</option>
+                <option value="japanese" style="background: #111;">Japanese Irezumi</option>
+                <option value="other" style="background: #111;">Diğer / Fikir Danışma</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Mesajınız & Dövme Fikriniz *</label>
+              <textarea class="form-control" placeholder="Dövmenin vücudunuzdaki bölgesi, tahmini boyutu (cm) ve fikrinizi kısaca belirtiniz..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Mesajı Gönder <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- GOOGLE MAPS IFRAME -->
+      <div style="margin-top: 4rem;">
+        <h3 style="font-size: 1.2rem; margin-bottom: 1rem; text-align: center;">STÜDYO LOKASYONUMUZ</h3>
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.9743513143586!2d28.9912!3d41.0485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab77a28e5a7b7%3A0xa126bc4e3b12345!2sNi%C5%9Fanta%C5%9F%C4%B1%2C%20%C4%B0stanbul!5e0!3m2!1str!2str!4v1700000000000" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>BLACK INK <span class="logo-accent">TATTOO</span></span>
+          </a>
+          <p>Teniniz üzerindeki sanatı en yüksek hijyen standartlarında lüks ve estetik bakış açısıyla buluşturuyoruz.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Menü</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="gallery.html">Dövme Galerisi</a></li>
+            <li><a href="shop.html">Mağaza</a></li>
+            <li><a href="about.html">Hakkımızda</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Kategoriler</h4>
+          <ul class="footer-links">
+            <li><a href="gallery.html">Blackwork</a></li>
+            <li><a href="gallery.html">Realism</a></li>
+            <li><a href="gallery.html">Fine Line</a></li>
+            <li><a href="shop.html">Giyim & Sweatshirt</a></li>
+            <li><a href="shop.html">Dövme Bakımı</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Müşteri Hizmetleri</h4>
+          <ul class="footer-links">
+            <li><a href="#">Gizlilik Politikası</a></li>
+            <li><a href="#">Kullanım Şartları</a></li>
+            <li><a href="#">İade ve Değişim</a></li>
+            <li><a href="#">Kargo Bilgileri</a></li>
+            <li><a href="contact.html">Randevu Al</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 BLACK INK TATTOO STUDIO. Tüm Hakları Saklıdır.</p>
+        <p style="color: var(--accent-gold); font-size: 0.75rem; letter-spacing: 0.1em;">HANDCRAFTED INK & DESIGN</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const msg = document.getElementById('contact-success-msg');
+      const form = document.getElementById('contact-form');
+      if (msg) msg.style.display = 'block';
+      if (form) form.reset();
+      showToast("Mesajınız başarıyla iletildi.");
+    }
+  </script>
+</body>
+</html>

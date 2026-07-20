@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dövme Portfolyo Galerisi | BLACK INK TATTOO</title>
+  <meta name="description" content="Black Ink Tattoo Stüdyosu dövme çalışmaları portfolyosu. Blackwork, Realism, Fine Line, Minimal ve Geleneksel dövme örnekleri.">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-pen-nib"></i>
+        <span>BLACK INK <span class="logo-accent">TATTOO</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="gallery.html" class="nav-link active">Dövme Galerisi</a></li>
+          <li><a href="shop.html" class="nav-link">Mağaza</a></li>
+          <li><a href="about.html" class="nav-link">Hakkımızda</a></li>
+          <li><a href="contact.html" class="nav-link">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Alışveriş Sepeti">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge">0</span>
+        </a>
+
+        <button class="mobile-toggle" aria-label="Menüyü Aç/Kapat">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="section-padding" style="padding-top: 10rem; padding-bottom: 3rem;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Sanat Galerisi</span>
+        <h1 class="section-title">PORTFOLYO GALERİSİ</h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 1rem auto 0; font-size: 0.95rem;">
+          Stüdyomuz bünyesinde ustalıkla işlenmiş, benzersiz dövme koleksiyonumuzu keşfedin. Detaylı görünüm için görsellere tıklayın.
+        </p>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Tümü</button>
+        <button class="filter-btn" data-filter="blackwork">Blackwork</button>
+        <button class="filter-btn" data-filter="realism">Realism</button>
+        <button class="filter-btn" data-filter="fine-line">Fine Line</button>
+        <button class="filter-btn" data-filter="minimal">Minimal</button>
+        <button class="filter-btn" data-filter="japanese">Japanese</button>
+        <button class="filter-btn" data-filter="traditional">Traditional</button>
+      </div>
+
+      <!-- DYNAMIC GALLERY GRID -->
+      <div id="gallery-grid" class="gallery-grid">
+        <!-- Rendered dynamically via js/gallery.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Kapat">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    
+    <button class="lightbox-nav-btn lightbox-prev" onclick="prevLightboxItem()" aria-label="Önceki">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button class="lightbox-nav-btn lightbox-next" onclick="nextLightboxItem()" aria-label="Sonraki">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div class="lightbox-content">
+      <div class="lightbox-img-wrapper">
+        <img id="lightbox-img" src="" alt="Dövme Görseli">
+      </div>
+      <div class="lightbox-details">
+        <span id="lightbox-tag" class="gallery-tag">Stil</span>
+        <h2 id="lightbox-title" style="font-size: 1.6rem; margin-bottom: 0.8rem;">Dövme Adı</h2>
+        <p id="lightbox-desc" style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">Açıklama alanı...</p>
+
+        <div class="lightbox-meta">
+          <div class="lightbox-meta-item">
+            <label>Sanatçı</label>
+            <span id="lightbox-artist">-</span>
+          </div>
+          <div class="lightbox-meta-item">
+            <label>Bölge</label>
+            <span id="lightbox-placement">-</span>
+          </div>
+          <div class="lightbox-meta-item" style="grid-column: span 2;">
+            <label>Oturum Süresi</label>
+            <span id="lightbox-time">-</span>
+          </div>
+        </div>
+
+        <a href="contact.html" class="btn btn-primary btn-block">
+          Bu Tarz Bir Dövme Randevusu Al <i class="fa-solid fa-calendar-check"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>BLACK INK <span class="logo-accent">TATTOO</span></span>
+          </a>
+          <p>Teniniz üzerindeki sanatı en yüksek hijyen standartlarında lüks ve estetik bakış açısıyla buluşturuyoruz.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Menü</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="gallery.html">Dövme Galerisi</a></li>
+            <li><a href="shop.html">Mağaza</a></li>
+            <li><a href="about.html">Hakkımızda</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Kategoriler</h4>
+          <ul class="footer-links">
+            <li><a href="gallery.html">Blackwork</a></li>
+            <li><a href="gallery.html">Realism</a></li>
+            <li><a href="gallery.html">Fine Line</a></li>
+            <li><a href="shop.html">Giyim & Sweatshirt</a></li>
+            <li><a href="shop.html">Dövme Bakımı</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Müşteri Hizmetleri</h4>
+          <ul class="footer-links">
+            <li><a href="#">Gizlilik Politikası</a></li>
+            <li><a href="#">Kullanım Şartları</a></li>
+            <li><a href="#">İade ve Değişim</a></li>
+            <li><a href="#">Kargo Bilgileri</a></li>
+            <li><a href="contact.html">Randevu Al</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 BLACK INK TATTOO STUDIO. Tüm Hakları Saklıdır.</p>
+        <p style="color: var(--accent-gold); font-size: 0.75rem; letter-spacing: 0.1em;">HANDCRAFTED INK & DESIGN</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

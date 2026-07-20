@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alışveriş Sepeti | BLACK INK TATTOO</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-pen-nib"></i>
+        <span>BLACK INK <span class="logo-accent">TATTOO</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="gallery.html" class="nav-link">Dövme Galerisi</a></li>
+          <li><a href="shop.html" class="nav-link">Mağaza</a></li>
+          <li><a href="about.html" class="nav-link">Hakkımızda</a></li>
+          <li><a href="contact.html" class="nav-link">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Alışveriş Sepeti">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge">0</span>
+        </a>
+
+        <button class="mobile-toggle" aria-label="Menüyü Aç/Kapat">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CART PAGE CONTENT -->
+  <section class="section-padding" style="padding-top: 10rem;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Siparişiniz</span>
+        <h1 class="section-title">ALIŞVERİŞ SEPETİ</h1>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div id="empty-cart-state" class="empty-cart" style="display: none;">
+        <i class="fa-solid fa-cart-flatbed"></i>
+        <h2 style="font-size: 1.5rem; margin-bottom: 0.8rem;">Sepetiniz şu anda boş.</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Koleksiyonumuzdaki özel tasarım giyim ve dövme bakım ürünlerini keşfedebilirsiniz.</p>
+        <a href="shop.html" class="btn btn-primary">
+          Mağazayı Keşfet <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+      <!-- CART CONTENT GRID -->
+      <div id="cart-content-area" class="cart-layout">
+        <!-- TABLE LEFT -->
+        <div>
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Ürün Bilgisi</th>
+                <th>Fiyat</th>
+                <th>Adet</th>
+                <th>Toplam</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="cart-table-body">
+              <!-- Dynamically populated rows via js/cart.js -->
+            </tbody>
+          </table>
+
+          <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+            <a href="shop.html" class="btn btn-outline" style="font-size: 0.75rem;">
+              <i class="fa-solid fa-arrow-left"></i> Alışverişe Devam Et
+            </a>
+            <button class="btn btn-outline" onclick="clearCart()" style="font-size: 0.75rem; color: #ff5252; border-color: rgba(255,82,82,0.3);">
+              Sepeti Temizle
+            </button>
+          </div>
+        </div>
+
+        <!-- SUMMARY CARD RIGHT -->
+        <div class="cart-summary-card">
+          <h3 class="cart-summary-title">SİPARİŞ ÖZETİ</h3>
+
+          <div class="summary-row">
+            <span>Ara Toplam</span>
+            <span id="cart-subtotal">0 ₺</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Kargo Ücreti</span>
+            <span id="cart-shipping">0 ₺</span>
+          </div>
+
+          <div class="summary-row total">
+            <span>Genel Toplam</span>
+            <span id="cart-total">0 ₺</span>
+          </div>
+
+          <button class="btn btn-primary btn-block" style="margin-top: 2rem;" onclick="openOrderModal()">
+            Siparişi Tamamla <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <p style="text-align: center; font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem;">
+            * Siparişiniz oluşturulduktan sonra temsilcimiz sizinle WhatsApp üzerinden iletişime geçecektir.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER MODAL & WHATSAPP GENERATOR -->
+  <div id="order-modal" class="lightbox">
+    <div class="lightbox-content" style="grid-template-columns: 1fr; max-width: 600px; padding: 2.5rem;">
+      <button class="lightbox-close" onclick="closeOrderModal()" aria-label="Kapat">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(37, 211, 102, 0.15); color: #25d366; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1rem;">
+          <i class="fa-brands fa-whatsapp"></i>
+        </div>
+        <h2 style="font-size: 1.5rem; margin-bottom: 0.4rem;">WhatsApp ile Sipariş</h2>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">
+          Sipariş detaylarınız otomatik hazırlanmıştır. Doğrudan WhatsApp hattımıza ileterek siparişinizi tamamlayabilirsiniz.
+        </p>
+      </div>
+
+      <!-- ORDER BREAKDOWN LIST -->
+      <div id="modal-order-summary" style="background-color: var(--bg-secondary); border-radius: var(--radius-sm); padding: 1.2rem; margin-bottom: 1.5rem; max-height: 220px; overflow-y: auto;">
+        <!-- Injected by js/cart.js -->
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; font-weight: 700; margin-bottom: 2rem;">
+        <span>Ödenecek Toplam:</span>
+        <span id="modal-grand-total" style="color: var(--accent-gold);">0 ₺</span>
+      </div>
+
+      <a id="whatsapp-order-btn" href="#" target="_blank" class="btn btn-whatsapp btn-block" style="padding: 1.1rem;">
+        <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i> WhatsApp'tan Siparişi Gönder
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>BLACK INK <span class="logo-accent">TATTOO</span></span>
+          </a>
+          <p>Teniniz üzerindeki sanatı en yüksek hijyen standartlarında lüks ve estetik bakış açısıyla buluşturuyoruz.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Menü</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="gallery.html">Dövme Galerisi</a></li>
+            <li><a href="shop.html">Mağaza</a></li>
+            <li><a href="about.html">Hakkımızda</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Kategoriler</h4>
+          <ul class="footer-links">
+            <li><a href="gallery.html">Blackwork</a></li>
+            <li><a href="gallery.html">Realism</a></li>
+            <li><a href="gallery.html">Fine Line</a></li>
+            <li><a href="shop.html">Giyim & Sweatshirt</a></li>
+            <li><a href="shop.html">Dövme Bakımı</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Müşteri Hizmetleri</h4>
+          <ul class="footer-links">
+            <li><a href="#">Gizlilik Politikası</a></li>
+            <li><a href="#">Kullanım Şartları</a></li>
+            <li><a href="#">İade ve Değişim</a></li>
+            <li><a href="#">Kargo Bilgileri</a></li>
+            <li><a href="contact.html">Randevu Al</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 BLACK INK TATTOO STUDIO. Tüm Hakları Saklıdır.</p>
+        <p style="color: var(--accent-gold); font-size: 0.75rem; letter-spacing: 0.1em;">HANDCRAFTED INK & DESIGN</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

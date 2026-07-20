@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürün Detayı | BLACK INK TATTOO</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <i class="fa-solid fa-pen-nib"></i>
+        <span>BLACK INK <span class="logo-accent">TATTOO</span></span>
+      </a>
+
+      <nav class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+          <li><a href="gallery.html" class="nav-link">Dövme Galerisi</a></li>
+          <li><a href="shop.html" class="nav-link active">Mağaza</a></li>
+          <li><a href="about.html" class="nav-link">Hakkımızda</a></li>
+          <li><a href="contact.html" class="nav-link">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn" aria-label="Alışveriş Sepeti">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge">0</span>
+        </a>
+
+        <button class="mobile-toggle" aria-label="Menüyü Aç/Kapat">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRODUCT DETAIL CONTENT -->
+  <section class="section-padding" style="padding-top: 10rem;">
+    <div class="container">
+      <!-- BREADCRUMB -->
+      <div style="margin-bottom: 2rem; font-size: 0.85rem; color: var(--text-muted);">
+        <a href="index.html">Ana Sayfa</a> / <a href="shop.html">Mağaza</a> / <span id="product-detail-cat" style="color: var(--text-main);">Kategori</span>
+      </div>
+
+      <div class="product-detail-layout">
+        <!-- GALLERY LEFT -->
+        <div class="product-gallery">
+          <div class="main-image">
+            <img id="product-main-img" src="" alt="Ürün Görseli">
+          </div>
+          <div id="product-thumbs" class="thumbs-list">
+            <!-- Dynamically injected thumbnails -->
+          </div>
+        </div>
+
+        <!-- PRODUCT DETAILS RIGHT -->
+        <div class="product-detail-info">
+          <h1 id="product-detail-title" class="detail-title">Ürün Adı Yükleniyor...</h1>
+
+          <div class="detail-price-box">
+            <span id="product-detail-price" class="detail-price">0 ₺</span>
+            <span id="product-detail-oldprice" class="old-price" style="font-size: 1.2rem;"></span>
+          </div>
+
+          <p id="product-detail-desc" class="detail-description">
+            Açıklama yükleniyor...
+          </p>
+
+          <!-- SIZE SELECTOR -->
+          <div class="selector-group">
+            <label class="selector-label">Beden Seçimi:</label>
+            <div id="size-options" class="size-options">
+              <!-- Dynamically rendered size buttons -->
+            </div>
+          </div>
+
+          <!-- COLOR SELECTOR -->
+          <div class="selector-group">
+            <label class="selector-label">Renk Seçimi:</label>
+            <div id="color-options" class="size-options">
+              <!-- Dynamically rendered color buttons -->
+            </div>
+          </div>
+
+          <!-- QUANTITY & ADD TO CART -->
+          <div class="selector-group" style="display: flex; gap: 1rem; align-items: center; margin-top: 2rem;">
+            <div class="qty-selector">
+              <button id="qty-minus" class="qty-btn" type="button">-</button>
+              <input id="qty-input" class="qty-input" type="text" value="1" readonly>
+              <button id="qty-plus" class="qty-btn" type="button">+</button>
+            </div>
+
+            <button id="add-to-cart-btn" class="btn btn-primary" style="flex-grow: 1;">
+              <i class="fa-solid fa-cart-plus"></i> SEPETE EKLE
+            </button>
+          </div>
+
+          <!-- EXTRA ASSURANCES -->
+          <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-light); display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.85rem; color: var(--text-muted);">
+            <div><i class="fa-solid fa-truck-fast" style="color: var(--accent-gold); margin-right: 0.5rem;"></i> 1000 TL üzeri siparişlerde Kargo Ücretsiz</div>
+            <div><i class="fa-solid fa-rotate-left" style="color: var(--accent-gold); margin-right: 0.5rem;"></i> 14 Gün İade ve Değişim Garantisi</div>
+            <div><i class="fa-brands fa-whatsapp" style="color: var(--accent-gold); margin-right: 0.5rem;"></i> WhatsApp ile Doğrudan Sipariş ve Destek</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>BLACK INK <span class="logo-accent">TATTOO</span></span>
+          </a>
+          <p>Teniniz üzerindeki sanatı en yüksek hijyen standartlarında lüks ve estetik bakış açısıyla buluşturuyoruz.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Menü</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="gallery.html">Dövme Galerisi</a></li>
+            <li><a href="shop.html">Mağaza</a></li>
+            <li><a href="about.html">Hakkımızda</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Kategoriler</h4>
+          <ul class="footer-links">
+            <li><a href="gallery.html">Blackwork</a></li>
+            <li><a href="gallery.html">Realism</a></li>
+            <li><a href="gallery.html">Fine Line</a></li>
+            <li><a href="shop.html">Giyim & Sweatshirt</a></li>
+            <li><a href="shop.html">Dövme Bakımı</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Müşteri Hizmetleri</h4>
+          <ul class="footer-links">
+            <li><a href="#">Gizlilik Politikası</a></li>
+            <li><a href="#">Kullanım Şartları</a></li>
+            <li><a href="#">İade ve Değişim</a></li>
+            <li><a href="#">Kargo Bilgileri</a></li>
+            <li><a href="contact.html">Randevu Al</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 BLACK INK TATTOO STUDIO. Tüm Hakları Saklıdır.</p>
+        <p style="color: var(--accent-gold); font-size: 0.75rem; letter-spacing: 0.1em;">HANDCRAFTED INK & DESIGN</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
